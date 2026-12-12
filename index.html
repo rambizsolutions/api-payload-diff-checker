@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Structural Diff</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>JSON Structural Diff</h1>
+  <p class="sub">Paste two JSON payloads. Get added, removed, and changed paths. Arrays can be matched by a key field so reordering does not create false diffs. Runs entirely in your browser &mdash; nothing is uploaded.</p>
+</header>
+
+<main>
+  <section class="panes">
+    <div class="pane">
+      <label for="left">Left (before)</label>
+      <textarea id="left" spellcheck="false" placeholder='{"id": 1, "name": "a"}'></textarea>
+    </div>
+    <div class="pane">
+      <label for="right">Right (after)</label>
+      <textarea id="right" spellcheck="false" placeholder='{"id": 1, "name": "b"}'></textarea>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="field">
+      <label for="arrayKey">Array match key (optional)</label>
+      <input id="arrayKey" type="text" placeholder="e.g. id" value="id">
+      <small>When set, array items are matched by this field instead of by index.</small>
+    </div>
+    <div class="field">
+      <label for="ignorePaths">Ignore paths (one per line, optional)</label>
+      <textarea id="ignorePaths" spellcheck="false" placeholder="meta.timestamp&#10;requestId"></textarea>
+      <small>Exact paths or <code>*</code> wildcards, e.g. <code>meta.*</code> or <code>items[*].updatedAt</code>.</small>
+    </div>
+    <div class="field checkbox">
+      <label><input id="ignoreKeyOrder" type="checkbox" checked> Ignore key order (default)</label>
+    </div>
+    <div class="actions">
+      <button id="diffBtn" type="button">Diff</button>
+      <button id="sampleBtn" type="button" class="secondary">Load sample</button>
+      <button id="clearBtn" type="button" class="secondary">Clear</button>
+    </div>
+  </section>
+
+  <section id="error" class="error" hidden></section>
+
+  <section id="results" class="results" hidden>
+    <div class="summary-bar">
+      <span id="countAdded" class="badge added">0 added</span>
+      <span id="countRemoved" class="badge removed">0 removed</span>
+      <span id="countChanged" class="badge changed">0 changed</span>
+      <span id="countType" class="badge type">0 type changes</span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="tree">Tree</button>
+      <button type="button" class="tab" data-tab="flat">Flat paths</button>
+    </div>
+
+    <div id="tab-tree" class="tab-panel">
+      <ul id="diffTree" class="diff-tree"></ul>
+      <p id="noDiff" class="no-diff" hidden>No structural differences found.</p>
+    </div>
+
+    <div id="tab-flat" class="tab-panel" hidden>
+      <div class="flat-actions">
+        <button id="copyFlat" type="button" class="secondary">Copy flat list</button>
+        <span id="copyStatus" class="copy-status"></span>
+      </div>
+      <pre id="flatList" class="flat-list"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Offline tool. No network requests. <a href="README.md">README</a></p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
